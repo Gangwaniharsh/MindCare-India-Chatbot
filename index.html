@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MindCare - Mental Wellness Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #667eea;
+        --primary-light: #f0f4ff;
+        --primary-dark: #4c51bf;
+        --accent: #f093fb;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --bg-gradient-1: #667eea;
+        --bg-gradient-2: #764ba2;
+        --text-dark: #0f172a;
+        --text-light: #64748b;
+        --border: #e2e8f0;
+        --white: #ffffff;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #667eea 0%,
+          #764ba2 50%,
+          #f093fb 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 12px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: -40%;
+        right: -10%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(
+          circle,
+          rgba(240, 244, 255, 0.08) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        animation: float 20s ease-in-out infinite;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        bottom: -30%;
+        left: -5%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.05) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        animation: float 25s ease-in-out infinite reverse;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(30px);
+        }
+      }
+
+      .wrapper {
+        width: 100%;
+        max-width: 560px;
+        perspective: 1200px;
+        z-index: 10;
+        height: 98vh;
+      }
+
+      .container {
+        width: 100%;
+        height: 100%;
+        background: var(--white);
+        border-radius: 36px;
+        overflow: hidden;
+        box-shadow:
+          0 40px 80px rgba(0, 0, 0, 0.15),
+          0 0 1px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+      }
+
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(60px) rotateX(10deg);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) rotateX(0);
+        }
+      }
+
+      /* Header - Compact */
+      .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: var(--white);
+        padding: 20px 24px;
+        position: relative;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .header::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.15) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        animation: pulse 8s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      .header-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+      }
+
+      .logo {
+        font-family: "Outfit", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+      }
+
+      .status-badge {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.25);
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        backdrop-filter: blur(10px);
+      }
+
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        background: #10b981;
+        border-radius: 50%;
+        animation: blink 2s ease-in-out infinite;
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      .header-subtitle {
+        font-size: 0.8rem;
+        font-weight: 400;
+        opacity: 0.9;
+      }
+
+      /* Chat Container - Balanced */
+      .chat-container {
+        flex: 1;
+        overflow-y: auto;
+        padding: 16px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+        scroll-behavior: smooth;
+        position: relative;
+        min-height: 0;
+      }
+
+      .chat-container::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .chat-container::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      .chat-container::-webkit-scrollbar-thumb {
+        background: rgba(102, 126, 234, 0.2);
+        border-radius: 4px;
+      }
+
+      .chat-container::-webkit-scrollbar-thumb:hover {
+        background: rgba(102, 126, 234, 0.4);
+      }
+
+      .message-group {
+        display: flex;
+        gap: 10px;
+        animation: messageEntry 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+      }
+
+      @keyframes messageEntry {
+        from {
+          opacity: 0;
+          transform: translateY(15px) scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .bot-message .message-group {
+        justify-content: flex-start;
+      }
+
+      .user-message .message-group {
+        justify-content: flex-end;
+      }
+
+      .avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+      }
+
+      .bot-avatar {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+
+      .user-avatar {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+      }
+
+      .message-content {
+        max-width: 75%;
+        padding: 10px 14px;
+        border-radius: 18px;
+        line-height: 1.5;
+        font-size: 0.9rem;
+        word-wrap: break-word;
+        animation: contentFade 0.6s ease-out 0.1s backwards;
+      }
+
+      @keyframes contentFade {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .bot-message .message-content {
+        background: linear-gradient(135deg, #e8eaf6 0%, #f3e8ff 100%);
+        color: var(--text-dark);
+        border-bottom-left-radius: 6px;
+        font-weight: 500;
+        box-shadow: 0 2px 8px rgba(102, 126, 234, 0.08);
+      }
+
+      .user-message .message-content {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: var(--white);
+        border-bottom-right-radius: 6px;
+        font-weight: 500;
+        box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+      }
+
+      
+      .options-section {
+        padding: 16px;
+        background: var(--white);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        border-top: 1px solid var(--border);
+        flex: 0 1 auto;
+        max-height: 55%;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .options-header {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--text-light);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 0 2px;
+        flex-shrink: 0;
+      }
+
+      .options-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        overflow-y: auto;
+        padding-right: 6px;
+        flex: 1;
+        min-height: 0;
+      }
+
+      .options-grid::-webkit-scrollbar {
+        width: 5px;
+      }
+
+      .options-grid::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      .options-grid::-webkit-scrollbar-thumb {
+        background: rgba(102, 126, 234, 0.2);
+        border-radius: 3px;
+      }
+
+      .options-grid::-webkit-scrollbar-thumb:hover {
+        background: rgba(102, 126, 234, 0.3);
+      }
+
+      .option-btn {
+        padding: 12px 10px;
+        background: linear-gradient(135deg, #f0f4ff 0%, #f5f3ff 100%);
+        border: 2px solid #e8eef7;
+        border-radius: 14px;
+        font-family: "Inter", sans-serif;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--primary);
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        text-align: center;
+        white-space: normal;
+        word-break: break-word;
+        box-shadow: 0 2px 6px rgba(102, 126, 234, 0.05);
+        line-height: 1.3;
+      }
+
+      .option-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        z-index: -1;
+        transition: left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        border-radius: 12px;
+      }
+
+      .option-btn:hover {
+        border-color: var(--primary);
+        color: var(--white);
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px rgba(102, 126, 234, 0.2);
+      }
+
+      .option-btn:hover::before {
+        left: 0;
+      }
+
+      .option-btn:active {
+        transform: translateY(0);
+      }
+
+     
+      .bottom-bar {
+        padding: 12px 16px;
+        background: var(--white);
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .back-btn {
+        background: linear-gradient(135deg, #f0f4ff 0%, #f5f3ff 100%);
+        color: var(--primary);
+        border: 2px solid #e8eef7;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 700;
+        flex-shrink: 0;
+        box-shadow: 0 2px 6px rgba(102, 126, 234, 0.05);
+      }
+
+      .back-btn:hover {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(102, 126, 234, 0.2);
+      }
+
+     
+      .breathing-animation {
+        text-align: center;
+        padding: 24px 16px;
+        background: linear-gradient(
+          135deg,
+          rgba(102, 126, 234, 0.08) 0%,
+          rgba(240, 147, 251, 0.08) 100%
+        );
+        border-radius: 20px;
+        margin: 8px 0;
+        position: relative;
+        overflow: hidden;
+        border: 2px solid rgba(102, 126, 234, 0.12);
+      }
+
+      .breathing-circle-wrapper {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 120px;
+        margin-bottom: 16px;
+        z-index: 1;
+      }
+
+      .breathing-circle {
+        width: 110px;
+        height: 110px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        animation: breathe 6s infinite ease-in-out;
+        box-shadow:
+          0 0 35px rgba(102, 126, 234, 0.4),
+          0 0 70px rgba(102, 126, 234, 0.2);
+        position: relative;
+      }
+
+      .breathing-circle span {
+        color: white;
+        font-weight: 700;
+        font-size: 1rem;
+        z-index: 2;
+      }
+
+      @keyframes breathe {
+        0%,
+        100% {
+          transform: scale(0.8);
+          box-shadow:
+            0 0 20px rgba(102, 126, 234, 0.2),
+            0 0 35px rgba(102, 126, 234, 0.1);
+        }
+        50% {
+          transform: scale(1.2);
+          box-shadow:
+            0 0 50px rgba(102, 126, 234, 0.4),
+            0 0 80px rgba(102, 126, 234, 0.2);
+        }
+      }
+
+      .breathing-animation p {
+        color: var(--text-light);
+        font-size: 0.85rem;
+        line-height: 1.6;
+        position: relative;
+        z-index: 1;
+      }
+
+      .resources-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .resources-list li {
+        padding: 10px 12px;
+        background: linear-gradient(135deg, #f0f9ff 0%, #f3e8ff 100%);
+        border-left: 3px solid var(--primary);
+        border-radius: 10px;
+        font-size: 0.85rem;
+        color: var(--text-dark);
+        transition: all 0.3s ease;
+      }
+
+      .resources-list li:hover {
+        transform: translateX(3px);
+        box-shadow: 0 3px 10px rgba(102, 126, 234, 0.1);
+      }
+
+      .resources-list li strong {
+        color: var(--primary);
+        display: block;
+        margin-bottom: 2px;
+        font-weight: 700;
+        font-size: 0.8rem;
+      }
+
+      
+      @media (max-width: 480px) {
+        .wrapper {
+          max-width: 100%;
+          height: 100vh;
+        }
+
+        .container {
+          border-radius: 28px;
+        }
+
+        .header {
+          padding: 16px 20px;
+        }
+
+        .logo {
+          font-size: 1.3rem;
+        }
+
+        .message-content {
+          max-width: 85%;
+          font-size: 0.85rem;
+          padding: 9px 12px;
+        }
+
+        .options-grid {
+          grid-template-columns: 1fr;
+          gap: 9px;
+        }
+
+        .option-btn {
+          min-height: 44px;
+          font-size: 0.8rem;
+          padding: 10px 10px;
+        }
+
+        .options-section {
+          padding: 14px;
+          gap: 9px;
+        }
+
+        .chat-container {
+          padding: 14px 12px;
+          gap: 10px;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .header {
+          padding: 14px 16px;
+        }
+
+        .logo {
+          font-size: 1.2rem;
+        }
+
+        .header-subtitle {
+          font-size: 0.75rem;
+        }
+
+        .options-grid {
+          gap: 8px;
+        }
+
+        .option-btn {
+          padding: 9px 8px;
+          min-height: 42px;
+          font-size: 0.75rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="container">
+        
+        <div class="header">
+          <div class="header-content">
+            <div class="header-top">
+              <div class="logo">✨ MindCare</div>
+              <div class="status-badge">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Online</span>
+              </div>
+            </div>
+            <div class="header-subtitle">Your mental wellness companion</div>
+          </div>
+        </div>
+
+        
+        <div class="chat-container" id="chatContainer"></div>
+
+        <div class="options-section">
+          <div class="options-header">Quick Actions</div>
+          <div class="options-grid" id="menuOptions"></div>
+        </div>
+
+        
+        <div class="bottom-bar">
+          <button
+            class="back-btn"
+            id="backButton"
+            style="display: none"
+            title="Back"
+          >
+            <i class="fas fa-chevron-left"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const CONFIG = {
+        API_ENDPOINT: "/cgi-bin/mindcare_cgi",
+        USE_BACKEND: true,
+        FALLBACK_ON_ERROR: true,
+      };
+
+      const FALLBACK_DATA = {
+        menus: {
+          main: {
+            message:
+              "👋 Welcome! How can I support your mental wellness today?",
+            options: {
+              "😰 I'm stressed": "stressed",
+              "😊 Mood check-in": "mood",
+              "🫁 Breathing exercises": "breathing",
+              "💆 Self-care tips": "selfcare",
+              "📚 Learn & Grow": "stress_management",
+              "💝 Inspiration": "quotes",
+              "🆘 Crisis help": "resources",
+              "👨‍⚕️ Professional help": "therapy",
+            },
+          },
+          mood: {
+            message: "How are you feeling right now?",
+            options: {
+              "🎉 Great!": "mood_good",
+              "😐 Neutral": "mood_okay",
+              "😔 Not well": "mood_bad",
+              "⬅️ Back": "main",
+            },
+          },
+          stressed: {
+            message: "I understand. Let's work through this together.",
+            options: {
+              "🫁 Breathing": "breathing",
+              "😌 Relaxation": "relaxation",
+              "💡 Tips": "stress_tips",
+              "⬅️ Back": "main",
+            },
+          },
+          breathing: {
+            message: "Choose a breathing technique:",
+            options: {
+              "4-7-8 Breathing": "breathing_478",
+              "Box Breathing": "breathing_box",
+              "Deep Breathing": "breathing_deep",
+              "⬅️ Back": "main",
+            },
+          },
+          selfcare: {
+            message: "Focus on self-care:",
+            options: {
+              "🏃 Physical": "physical_care",
+              "💭 Emotional": "emotional_care",
+              "👥 Social": "social_care",
+              "⬅️ Back": "main",
+            },
+          },
+          stress_management: {
+            message: "What's causing stress?",
+            options: {
+              "💼 Work": "work_stress",
+              "❤️ Relationships": "relationship_stress",
+              "💰 Money": "financial_stress",
+              "⏰ Time": "time_management",
+              "🎯 Focus": "focus_techniques",
+              "🎪 Goals": "goal_setting",
+              "⬅️ Back": "main",
+            },
+          },
+          resources: {
+            message: "Resources available:",
+            options: {
+              "📞 Hotlines": "hotlines",
+              "📱 Apps": "apps",
+              "⬅️ Back": "main",
+            },
+          },
+          therapy: {
+            message: "Explore professional support:",
+            options: {
+              "📖 Therapy types": "therapy_types",
+              "🔍 Find therapist": "finding_therapist",
+              "💻 Online therapy": "online_therapy",
+              "⬅️ Back": "main",
+            },
+          },
+        },
+        responses: {
+          stressed: "I hear you. Let's find relief together. 💙",
+          relaxation:
+            "Tense muscles for 5 seconds, then release. Feel the difference? 🌟",
+          stress_tips:
+            "✓ Deep breathing\\n✓ Short breaks every hour\\n✓ Regular movement\\n✓ Protect sleep\\n✓ Talk to someone",
+          breathing_478: "Breathe: in (4), hold (7), out (8). 💫",
+          breathing_box: "Breathe: in (4), hold (4), out (4), hold (4). 🫁",
+          breathing_deep: "Slow breath in (5s), out (5s). Repeat 5x. ✨",
+          quotes:
+            '💭 \\"The only way out is through.\\" - Robert Frost. You\'re stronger! 🌟',
+          hotlines:
+            "Crisis Resources:\\n🆘 988 - Lifeline\\n💬 Text HOME to 741741\\n📞 SAMHSA: 1-800-662-4357",
+          apps: "📱 Calm - Meditation\\n📱 Headspace - Mindfulness\\n📱 Talkspace - Therapy\\n📱 Moodfit - Tracking",
+          mood_good: "Wonderful! 🎉 Keep it up! 💪",
+          mood_okay: "Normal to have neutral days. 😊 Try self-care!",
+          mood_bad: "Sorry you're struggling. 💙 Let's help!",
+          physical_care:
+            "🚶 Walk nature\\n🍎 Healthy food\\n🧘 Stretch\\n😴 Sleep 7-9h",
+          emotional_care:
+            "📔 Journal\\n🧘 Meditate\\n🎵 Music\\n💭 Self-compassion",
+          social_care:
+            "👥 Reach out\\n🎯 Join groups\\n💬 Talk\\n🚪 Boundaries",
+          work_stress:
+            "✓ Prioritize\\n✓ Break tasks\\n✓ Take breaks\\n✓ Set boundaries",
+          relationship_stress:
+            "💬 Communicate\\n🚪 Set boundaries\\n👥 Seek counseling",
+          financial_stress: "📊 Budget\\n🎯 Small goals\\n💼 Get advice",
+          time_management: "⏱️ Pomodoro\\n📋 Eisenhower\\n🔗 Batch tasks",
+          focus_techniques:
+            "🔇 No distractions\\n💼 Workspace\\n🛡️ Blockers\\n🧘 Mindfulness",
+          goal_setting: "🎯 SMART goals\\n📈 Break down\\n🎉 Celebrate wins",
+          therapy_types: "🧠 CBT\\n🧠 DBT\\n🧠 Psychodynamic\\n🧠 Humanistic",
+          finding_therapist:
+            "✓ Ask doctor\\n✓ Directories\\n✓ Verify credentials\\n✓ Check insurance",
+          online_therapy:
+            "💻 Talkspace\\n💻 BetterHelp\\n💻 Wysa\\n💻 Many offer video",
+        },
+      };
+
+      let chatState = {
+        currentMenu: null,
+        backendAvailable: false,
+      };
+
+      const chatContainer = document.getElementById("chatContainer");
+      const menuOptions = document.getElementById("menuOptions");
+      const backButton = document.getElementById("backButton");
+      const statusDot = document.getElementById("statusDot");
+      const statusText = document.getElementById("statusText");
+
+      async function checkBackendAvailability() {
+        try {
+          const response = await fetch(`${CONFIG.API_ENDPOINT}?menu=main`, {
+            method: "GET",
+          });
+          if (response.ok) {
+            chatState.backendAvailable = true;
+          }
+        } catch (error) {
+          chatState.backendAvailable = false;
+        }
+      }
+
+      async function fetchMenu(menuKey) {
+        if (chatState.backendAvailable && CONFIG.USE_BACKEND) {
+          try {
+            const response = await fetch(
+              `${CONFIG.API_ENDPOINT}?menu=${encodeURIComponent(menuKey)}`,
+            );
+            if (!response.ok) throw new Error("API error");
+            const data = await response.json();
+            if (data.success) {
+              return data;
+            }
+          } catch (error) {
+            console.error("Backend error:", error);
+            if (!CONFIG.FALLBACK_ON_ERROR) throw error;
+          }
+        }
+
+        const menu = FALLBACK_DATA.menus[menuKey] || FALLBACK_DATA.menus.main;
+        return {
+          success: true,
+          message: menu.message,
+          options: menu.options,
+        };
+      }
+
+      function showMenu(menuKey) {
+        chatState.currentMenu = menuKey;
+        fetchMenu(menuKey).then((data) => {
+          addMessage(data.message, "bot");
+
+          menuOptions.innerHTML = "";
+          const optionsObj = data.options || {};
+
+          let index = 0;
+          for (const [text, value] of Object.entries(optionsObj)) {
+            const button = document.createElement("button");
+            button.className = "option-btn";
+            button.textContent = text;
+            button.style.animationDelay = `${0.05 + index * 0.03}s`;
+            button.onclick = () => selectOption(value, text);
+            menuOptions.appendChild(button);
+            index++;
+          }
+
+          backButton.style.display = menuKey === "main" ? "none" : "block";
+          setTimeout(() => {
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+          }, 100);
+        });
+      }
+
+      function selectOption(value, text) {
+        addMessage(text, "user");
+
+        const responseText =
+          FALLBACK_DATA.responses[value] || `You selected: ${text}`;
+
+        if (value.startsWith("breathing_")) {
+          setTimeout(() => {
+            addMessage(
+              `<div class="breathing-animation"><div class="breathing-circle-wrapper"><div class="breathing-circle"><span id="breathText">Breathe In</span></div></div><p>${responseText}</p></div>`,
+              "bot",
+            );
+            startBreathingAnimation(value);
+            setTimeout(() => showMenu(chatState.currentMenu), 1800);
+          }, 600);
+        } else if (FALLBACK_DATA.menus[value]) {
+          setTimeout(() => showMenu(value), 900);
+        } else {
+          setTimeout(() => {
+            addMessage(responseText, "bot");
+            setTimeout(() => showMenu(chatState.currentMenu), 1800);
+          }, 600);
+        }
+      }
+
+      function addMessage(text, sender) {
+        const messageDiv = document.createElement("div");
+        messageDiv.className = sender;
+
+        const groupDiv = document.createElement("div");
+        groupDiv.className = "message-group";
+
+        const avatarDiv = document.createElement("div");
+        avatarDiv.className =
+          sender === "bot" ? "avatar bot-avatar" : "avatar user-avatar";
+        avatarDiv.innerHTML = sender === "bot" ? "✨" : "👤";
+
+        const contentDiv = document.createElement("div");
+        contentDiv.className = "message-content";
+        contentDiv.innerHTML = text;
+
+        if (sender === "bot") {
+          groupDiv.appendChild(avatarDiv);
+        }
+        groupDiv.appendChild(contentDiv);
+        if (sender === "user") {
+          groupDiv.appendChild(avatarDiv);
+        }
+
+        messageDiv.appendChild(groupDiv);
+        chatContainer.appendChild(messageDiv);
+
+        setTimeout(() => {
+          chatContainer.scrollTop = chatContainer.scrollHeight;
+        }, 50);
+      }
+
+      function startBreathingAnimation(technique) {
+        setTimeout(() => {
+          const breathText = document.getElementById("breathText");
+          if (!breathText) return;
+
+          let cycle = 0;
+          const interval = setInterval(
+            () => {
+              if (cycle >= 4) {
+                clearInterval(interval);
+                return;
+              }
+
+              breathText.textContent = "Breathe In";
+              setTimeout(() => {
+                if (breathText) breathText.textContent = "Hold";
+              }, 4000);
+              setTimeout(
+                () => {
+                  if (breathText) breathText.textContent = "Breathe Out";
+                },
+                technique === "breathing_478" ? 11000 : 8000,
+              );
+
+              cycle++;
+            },
+            technique === "breathing_478" ? 19000 : 16000,
+          );
+        }, 100);
+      }
+
+      backButton.addEventListener("click", () => {
+        addMessage("Back to main menu", "user");
+        setTimeout(() => showMenu("main"), 900);
+      });
+
+      checkBackendAvailability();
+      window.onload = () => showMenu("main");
+    </script>
+  </body>
+</html>
